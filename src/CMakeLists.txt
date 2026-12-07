@@ -1,5 +1,5 @@
 #
-# Copyright 2012-2019 CNRS-UM LIRMM, CNRS-AIST JRL
+# Copyright 2012-2026 CNRS-UM LIRMM, CNRS-AIST JRL
 #
 
 if(NOT (${USE_F2C} OR ${USE_FORTRAN_SUBDIRECTORY}))
@@ -21,6 +21,7 @@ elseif(NOT ${USE_FORTRAN_SUBDIRECTORY})
 endif()
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES} ${HEADERS})
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(
   eigen-qld PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
                    $<INSTALL_INTERFACE:include>)
