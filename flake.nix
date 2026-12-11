@@ -28,6 +28,20 @@
         overrideAttrs.eigen-qld = { pkgs-final, drv-prev, ... }: {
           src = lib.cleanSource ./.;
           buildInputs = (drv-prev.buildInputs or [ ]) ++ [ pkgs-final.jrl-cmakemodulesv2 ];
+          outputs = [
+            "out"
+            "doc"
+          ];
+          cmakeFlags = (drv-prev.cmakeFlags or [ ]) ++ [
+            (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+            (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+          ];
+          nativeBuildInputs = (drv-prev.nativeBuildInputs or [ ]) ++ (with pkgs-final; [
+            cmake
+            doxygen
+            graphviz
+            jrl-cmakemodulesv2
+          ]);
           dontWrapQtApps = true; # FIXME
         };
         extends = lib.foldl' (acc: std: acc // { "cpp${std}" = mkCppOverlay std; }) { } cppStandards;

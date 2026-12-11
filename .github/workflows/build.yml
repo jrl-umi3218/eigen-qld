@@ -61,13 +61,6 @@ jobs:
         build-type: ${{ matrix.build-type }}
         macos-options: -DPYTHON_BINDING:BOOL=OFF
         windows-options: -DPYTHON_BINDING:BOOL=OFF
-    - name: Upload documentation
-      # Only run on master branch and for one configuration
-      if: matrix.os == 'ubuntu-22.04' && matrix.build-type == 'RelWithDebInfo' && matrix.compiler == 'gcc' && github.ref == 'refs/heads/master'
-      uses: jrl-umi3218/github-actions/upload-documentation@master
-      with:
-        GH_USER: gergondet
-        GH_PAGES_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
     - name: Slack Notification
       if: failure()
       uses: archive/github-actions-slack@master
