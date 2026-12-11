@@ -34,7 +34,11 @@ if(TARGET Eigen3::Eigen)
 else()
   target_include_directories(eigen-qld SYSTEM PUBLIC "${EIGEN3_INCLUDE_DIR}")
 endif()
-add_version_script(eigen-qld "${CMAKE_CURRENT_SOURCE_DIR}/version-script.lds")
+if(UNIX AND NOT APPLE)
+  target_link_options(
+    eigen-qld PRIVATE
+    "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/version-script.lds")
+endif()
 
 if(${USE_FORTRAN_SUBDIRECTORY})
   include(CMakeAddFortranSubdirectory)
@@ -88,10 +92,6 @@ if(${USE_F2C})
           DESTINATION "${CONFIG_INSTALL_DIR}")
 endif()
 
-install(
-  TARGETS ${PROJECT_NAME}
-  EXPORT "${TARGETS_EXPORT_NAME}"
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES ${HEADERS} DESTINATION ${INCLUDE_INSTALL_DESTINATION})
+jrl_target_headers(${PROJECT_NAME} PUBLIC HEADERS ${HEADERS} BASE_DIRS
+                   ${CMAKE_CURRENT_SOURCE_DIR})
+jrl_add_export_component(NAME ${PROJECT_NAME} TARGETS ${PROJECT_NAME})
