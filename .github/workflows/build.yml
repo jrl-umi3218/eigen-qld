@@ -40,15 +40,12 @@ jobs:
         build-type: ${{ matrix.build-type }}
         ubuntu: |
           apt: python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
-          github:
-            - path: jrl-umi3218/Eigen3ToPython
+          pip: coverage pytest numpy nanobind nanoeigenpy
         macos: |
           brew: eigen boost gcc
-          pip: coverage pytest numpy nanobind
-          github:
-            - path: jrl-umi3218/Eigen3ToPython
+          pip: coverage pytest numpy nanobind nanoeigenpy
         windows: |
-          pip: coverage pytest numpy nanobind
+          pip: coverage pytest numpy nanobind nanoeigenpy
           github:
             - path: eigen-mirror/eigen
               ref: 3.4.1
