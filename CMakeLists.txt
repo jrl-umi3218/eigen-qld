@@ -19,6 +19,15 @@ project(
 include(cmake/get-jrl-cmakemodules.cmake)
 jrl_configure_defaults()
 
+jrl_option(PYTHON_BINDING "Build nanobind Python bindings" ON)
+jrl_option(
+  PYTHON_DOCUMENTATION
+  "Build Python binding documentation"
+  OFF
+  CONDITION
+  PYTHON_BINDING
+  FALLBACK
+  OFF)
 jrl_option(BUILD_TESTING "Build unit tests." ON)
 jrl_option(BUILD_DOCUMENTATION "Whether doxygen documentation should be built"
            OFF)
@@ -66,6 +75,13 @@ add_subdirectory(src)
 if(BUILD_TESTING)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(PYTHON_BINDING)
+  if(PYTHON_DOCUMENTATION)
+    include(cmake/get-sphinx-cmake.cmake)
+  endif()
+  add_subdirectory(binding/nanobind)
 endif()
 
 if(BUILD_DOCUMENTATION)

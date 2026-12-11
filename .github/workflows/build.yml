@@ -39,28 +39,24 @@ jobs:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
         ubuntu: |
-          apt: cython cython3 python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
+          apt: python-pytest python3-pytest python-numpy python3-numpy python-coverage python3-coverage python-setuptools python3-setuptools libeigen3-dev doxygen doxygen-latex libboost-all-dev
           github:
             - path: jrl-umi3218/Eigen3ToPython
         macos: |
           brew: eigen boost gcc
-          pip: Cython coverage pytest numpy
+          pip: coverage pytest numpy nanobind
           github:
             - path: jrl-umi3218/Eigen3ToPython
         windows: |
-          pip: Cython coverage pytest numpy
+          pip: coverage pytest numpy nanobind
           github:
             - path: eigen-mirror/eigen
               ref: 3.4.1
-        macos-options: -DPYTHON_BINDING:BOOL=OFF
-        windows-options: -DPYTHON_BINDING:BOOL=OFF
     - name: Build and test
       uses: jrl-umi3218/github-actions/build-cmake-project@master
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
-        macos-options: -DPYTHON_BINDING:BOOL=OFF
-        windows-options: -DPYTHON_BINDING:BOOL=OFF
     - name: Slack Notification
       if: failure()
       uses: archive/github-actions-slack@master
