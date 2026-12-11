@@ -9,7 +9,10 @@ elseif(${USE_F2C})
 endif()
 
 set(SOURCES QLD.cpp QLDDirect.cpp)
-set(HEADERS eigen-qld/eigen_qld_api.h eigen-qld/QLD.h eigen-qld/QLDDirect.h)
+set(HEADERS
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/eigen_qld_api.h
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/QLD.h
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/QLDDirect.h)
 
 set(QLD_FORT QLD/f/QLD.f)
 set(QLD_C QLD/c/QLD.c)
@@ -23,7 +26,7 @@ endif()
 add_library(${PROJECT_NAME} SHARED ${SOURCES} ${HEADERS})
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(
-  eigen-qld PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  eigen-qld PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
                    $<INSTALL_INTERFACE:include>)
 set_target_properties(
   ${PROJECT_NAME} PROPERTIES SOVERSION ${PROJECT_VERSION_MAJOR}
@@ -93,5 +96,5 @@ if(${USE_F2C})
 endif()
 
 jrl_target_headers(${PROJECT_NAME} PUBLIC HEADERS ${HEADERS} BASE_DIRS
-                   ${CMAKE_CURRENT_SOURCE_DIR})
+                   ${PROJECT_SOURCE_DIR}/include)
 jrl_add_export_component(NAME ${PROJECT_NAME} TARGETS ${PROJECT_NAME})
