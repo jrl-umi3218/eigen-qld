@@ -59,7 +59,7 @@ jobs:
       - run: nix build -L ${{ steps.flags.outputs.args }} ".#${{ matrix.extends }}"
       - run: nix build -L ${{ steps.flags.outputs.args }} ".#eigen-qld.doc" --out-link result-doc
       - name: Deploy documentation to GitHub Pages
-        if: matrix.os == 'ubuntu-latest' && matrix.extends == ''
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.os == 'ubuntu-latest' && matrix.extends == ''
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GH_PAGES_TOKEN }}
