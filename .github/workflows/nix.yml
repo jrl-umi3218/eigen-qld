@@ -57,6 +57,13 @@ jobs:
           sudo ls -ld /var/cache/ccache
       - run: nix flake check -L ${{ steps.flags.outputs.args }}
       - run: nix build -L ${{ steps.flags.outputs.args }} ".#${{ matrix.extends }}"
+      - run: nix build -L ${{ steps.flags.outputs.args }} ".#eigen-qld.doc" --out-link result-doc
+      - name: Deploy documentation to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.os == 'ubuntu-latest' && matrix.extends == ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GH_PAGES_TOKEN }}
+          publish_dir: ./result-doc/share/doc/eigen-qld
   check:
     if: always()
     name: check-macos-linux-nix
