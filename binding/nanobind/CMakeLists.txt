@@ -25,8 +25,14 @@ nanobind_add_module(eigen_qld_pywrap STABLE_ABI NB_STATIC LTO
 jrl_check_python_module_name(eigen_qld_pywrap)
 target_link_libraries(eigen_qld_pywrap PRIVATE eigen-qld
                                                nanoeigenpy::nanoeigenpy_headers)
-set_target_properties(eigen_qld_pywrap PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE
-                                                  INSTALL_RPATH "$ORIGIN/../..")
+if(APPLE)
+  set(eigen_qld_python_rpath "@loader_path/../..;@loader_path/../../..")
+else()
+  set(eigen_qld_python_rpath "$ORIGIN/../..;$ORIGIN/../../..")
+endif()
+set_target_properties(
+  eigen_qld_pywrap PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE
+                              INSTALL_RPATH "${eigen_qld_python_rpath}")
 jrl_target_set_default_compile_options(eigen_qld_pywrap PRIVATE)
 jrl_target_set_output_directory(eigen_qld_pywrap OUTPUT_DIRECTORY
                                 ${CMAKE_BINARY_DIR}/lib/site-packages/eigen_qld)
