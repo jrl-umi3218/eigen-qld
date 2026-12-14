@@ -14,14 +14,7 @@ Build-Depends: debhelper (>= 9),
                libboost-test-dev,
                libboost-timer-dev,
                libboost-system-dev,
-               libeigen3-dev (>= 3.2),
-               libnanoeigenpy-dev,
-               python3-all,
-               python3-dev,
-               python3-nanoeigenpy,
-               python3-numpy,
-               python3-pytest,
-               python3-setuptools
+               libeigen3-dev (>= 3.2)
 
 Package: libeigen-qld-dev
 Section: libdevel
@@ -55,11 +48,3 @@ Description: eigen-qld API documentation
  eigen-qld allow to use the QLD QP solver with the Eigen3 library.
  .
  This package provides the complete API documentation in HTML format.
-
-Package: python3-eigen-qld
-Section: python
-Architecture: any
-Depends: ${python3:Depends}, ${misc:Depends}, ${shlibs:Depends},
-         python3-nanoeigenpy, python3-numpy
-Description: eigen-qld Python bindings
- Python bindings for the eigen-qld library. Compatible with Python 3.
