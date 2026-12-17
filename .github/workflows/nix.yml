@@ -68,7 +68,7 @@ jobs:
           destination_dir: doxygen/HEAD
       - name: Deploy Sphinx doc to GitHub Pages
         # Only run on master branch and for one configuration
-        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && matrix.ccache == 'true' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GH_PAGES_TOKEN }}
