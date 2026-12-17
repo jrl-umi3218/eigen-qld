@@ -80,12 +80,12 @@ if(PYTHON_DOCUMENTATION)
     SOURCE_DIRECTORY
     ${CMAKE_CURRENT_SOURCE_DIR}/docs
     OUTPUT_DIRECTORY
-    ${CMAKE_BINARY_DIR}/share/doc/eigen-qld/python/html
+    ${CMAKE_BINARY_DIR}/share/doc/eigen-qld/nanobind/html
     PYTHON_PATH_PREPEND
     ${CMAKE_BINARY_DIR}/lib/site-packages
     BUILDER
     html)
   add_dependencies(docs eigen_qld_pywrap_stub)
-  install(DIRECTORY ${CMAKE_BINARY_DIR}/share/doc/eigen-qld/python/html
-          DESTINATION share/doc/eigen-qld/python)
+  install(DIRECTORY ${CMAKE_BINARY_DIR}/share/doc/eigen-qld/nanobind/html
+          DESTINATION share/doc/eigen-qld/nanobind)
 endif()
