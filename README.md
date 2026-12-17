@@ -31,7 +31,7 @@ curl -1sLf \
 You can then install the package:
 
 ```bash
-sudo apt install libeigen-qld-dev python-eigen-qld python3-eigen-qld
+sudo apt install libeigen-qld-dev python3-eigen-qld
 ```
 
 ## Conan
@@ -64,8 +64,8 @@ To compile you need the following tools:
 
 For Python bindings:
 
- * [Cython](cython.readthedocs.io) >= 0.20
- * [Eigen3ToPython](https://github.com/jrl-umi3218/Eigen3ToPython) (to use the python binding)
+ * [nanobind](https://github.com/wjakob/nanobind) >= 2.10
+ * [NumPy](https://numpy.org/)
 
 ### Building
 
@@ -80,11 +80,10 @@ make && make intall
 
 #### CMake options
 
-By default, the build will use the `python` and `pip` command to install the bindings for the default system version (this behaviour can be used to build the bindings in a given virtualenv). The following options allow to control this behaviour:
+The nanobind Python bindings are enabled with `PYTHON_BINDING` (ON/OFF,
+default: ON). They are installed as the `eigen_qld` Python package and use
+NumPy arrays for Eigen matrices and vectors.
 
- * `PYTHON_BINDING` Build the python binding (ON/OFF, default: ON)
- * `PYTHON_BINDING_FORCE_PYTHON2`: use `python2` and `pip2` instead of `python` and `pip`
- * `PYTHON_BINDING_FORCE_PYTHON3`: use `python3` and `pip3` instead of `python` and `pip`
- * `PYTHON_BINDING_BUILD_PYTHON2_AND_PYTHON2`: builds two sets of bindings one with `python2` and `pip2`, the other with `python3` and `pip3`
+ * `PYTHON_BINDING` Build the nanobind Python bindings (ON/OFF, default: ON)
  * `BUILD_TESTING` Enable unit tests building (ON/OFF, default: ON)
  * `USE_F2C` Build with fortran source code translated in C (slower runtime) (ON/OFF, default: OFF).

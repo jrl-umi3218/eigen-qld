@@ -57,6 +57,23 @@ jobs:
           sudo ls -ld /var/cache/ccache
       - run: nix flake check -L ${{ steps.flags.outputs.args }}
       - run: nix build -L ${{ steps.flags.outputs.args }} ".#${{ matrix.extends }}"
+      - run: nix build -L ${{ steps.flags.outputs.args }} ".#eigen-qld.doc" --out-link result-doc
+      - name: Deploy Doxygen to GitHub Pages
+        # Only run on master branch and for one configuration
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GH_PAGES_TOKEN }}
+          publish_dir: ./result-doc/share/doc/eigen-qld/doxygen/html
+          destination_dir: doxygen/HEAD
+      - name: Deploy Sphinx doc to GitHub Pages
+        # Only run on master branch and for one configuration
+        if: matrix.os == 'ubuntu-latest' && matrix.extends == '' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GH_PAGES_TOKEN }}
+          publish_dir: ./result-doc/share/doc/eigen-qld/nanobind/html
+          destination_dir: nanobind/HEAD
   check:
     if: always()
     name: check-macos-linux-nix

@@ -9,7 +9,10 @@ elseif(${USE_F2C})
 endif()
 
 set(SOURCES QLD.cpp QLDDirect.cpp)
-set(HEADERS eigen-qld/eigen_qld_api.h eigen-qld/QLD.h eigen-qld/QLDDirect.h)
+set(HEADERS
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/eigen_qld_api.h
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/QLD.h
+    ${PROJECT_SOURCE_DIR}/include/eigen-qld/QLDDirect.h)
 
 set(QLD_FORT QLD/f/QLD.f)
 set(QLD_C QLD/c/QLD.c)
@@ -23,7 +26,7 @@ endif()
 add_library(${PROJECT_NAME} SHARED ${SOURCES} ${HEADERS})
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(
-  eigen-qld PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  eigen-qld PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
                    $<INSTALL_INTERFACE:include>)
 set_target_properties(
   ${PROJECT_NAME} PROPERTIES SOVERSION ${PROJECT_VERSION_MAJOR}
@@ -34,7 +37,11 @@ if(TARGET Eigen3::Eigen)
 else()
   target_include_directories(eigen-qld SYSTEM PUBLIC "${EIGEN3_INCLUDE_DIR}")
 endif()
-add_version_script(eigen-qld "${CMAKE_CURRENT_SOURCE_DIR}/version-script.lds")
+if(UNIX AND NOT APPLE)
+  target_link_options(
+    eigen-qld PRIVATE
+    "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/version-script.lds")
+endif()
 
 if(${USE_FORTRAN_SUBDIRECTORY})
   include(CMakeAddFortranSubdirectory)
@@ -88,10 +95,6 @@ if(${USE_F2C})
           DESTINATION "${CONFIG_INSTALL_DIR}")
 endif()
 
-install(
-  TARGETS ${PROJECT_NAME}
-  EXPORT "${TARGETS_EXPORT_NAME}"
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES ${HEADERS} DESTINATION ${INCLUDE_INSTALL_DESTINATION})
+jrl_target_headers(${PROJECT_NAME} PUBLIC HEADERS ${HEADERS} BASE_DIRS
+                   ${PROJECT_SOURCE_DIR}/include)
+jrl_add_export_component(NAME ${PROJECT_NAME} TARGETS ${PROJECT_NAME})
